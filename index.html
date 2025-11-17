@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>I Love You Nazwa Caelis</title>
+  <style>
+    html,body{
+      margin:0;
+      height:100%;
+      background:#ffe9f5;
+      overflow:hidden;
+      font-family:'Poppins', Arial, sans-serif;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:#ff5fa2;
+    }
+
+    #c{
+      position:absolute;
+      top:0;left:0;
+      width:100vw;height:100vh;
+      z-index:-1;
+    }
+
+    /* Foto */
+    #fotoDia{
+      position:absolute;
+      top:14%;
+      left:50%;
+      transform:translateX(-50%);
+      width:270px;
+      border-radius:22px;
+      opacity:0;
+      transition:1.5s;
+      box-shadow:0 10px 30px rgba(255,100,160,0.55);
+    }
+
+    /* Teks I Love You */
+    #finalText{
+      position:absolute;
+      top:70%;
+      left:50%;
+      transform:translateX(-50%);
+      font-size:42px;
+      font-weight:900;
+      text-align:center;
+      color:#ff3d9d;
+      opacity:0;
+      transition:1.4s;
+      text-shadow:0 0 20px rgba(255,60,140,0.7);
+    }
+
+    #btnLove{
+      position:absolute;
+      bottom:40px;
+      left:50%;
+      transform:translateX(-50%);
+      padding:15px 30px;
+      border:0;
+      border-radius:14px;
+      background:#ff4d88;
+      color:white;
+      font-size:20px;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 8px 20px rgba(255,50,120,0.4);
+    }
+    #btnLove:hover{ transform:scale(1.07); background:#ff2d6d; }
+
+  </style>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+
+<button id="btnLove">Klik di sini ❤️</button>
+
+<img id="fotoDia" src="foto.jpg" />
+
+<div id="finalText">I Love You<br>Nazwa Caelis ❤️💗</div>
+
+<script>
+/* Canvas hearts */
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W, H;
+
+function resize(){
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize(); window.onresize = resize;
+
+class Heart{
+  constructor(){
+    this.x = Math.random()*W;
+    this.y = H + Math.random()*200;
+    this.size = 12 + Math.random()*18;
+    this.speed = 0.7 + Math.random()*1.5;
+    this.alpha = 0.5 + Math.random()*0.5;
+    this.color = `hsl(${330 + Math.random()*40},100%,75%)`;
+  }
+  update(){
+    this.y -= this.speed;
+    if(this.y < -50){
+      this.y = H + 50;
+      this.x = Math.random()*W;
+    }
+  }
+  draw(){
+    ctx.globalAlpha = this.alpha;
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.moveTo(this.x,this.y);
+    ctx.bezierCurveTo(this.x - this.size, this.y - this.size,
+                      this.x - this.size*2, this.y + this.size/3,
+                      this.x, this.y + this.size*1.6);
+    ctx.bezierCurveTo(this.x + this.size*2, this.y + this.size/3,
+                      this.x + this.size, this.y - this.size,
+                      this.x, this.y);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
+
+let hearts = [];
+for(let i=0;i<45;i++) hearts.push(new Heart());
+
+function loop(){
+  ctx.clearRect(0,0,W,H);
+  hearts.forEach(h => { h.update(); h.draw(); });
+  requestAnimationFrame(loop);
+}
+loop();
+
+/* Elements */
+const btn = document.getElementById('btnLove');
+const foto = document.getElementById('fotoDia');
+const finalText = document.getElementById('finalText');
+
+/* Start */
+btn.onclick = ()=>{
+  btn.style.display = "none";
+  foto.style.opacity = 1;
+
+  setTimeout(()=>{
+    finalText.style.opacity = 1;
+  }, 1000);
+};
+</script>
+
+</body>
+</html>
